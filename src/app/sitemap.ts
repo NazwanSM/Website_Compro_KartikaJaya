@@ -2,7 +2,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://kartikajayakontruksindo.vercel.app'
+    const baseUrl = 'https://kartikajayakontruksindo.com'
 
     // Karena website menggunakan single page application dengan smooth scroll navigation,
     // sitemap hanya mencantumkan URL utama. Semua section (tentang-kami, sambutan-direktur, dll)
