@@ -66,8 +66,8 @@ export function Policies() {
         <section 
             id="kebijakan" 
             ref={ref} 
-            className="relative w-full py-20 sm:py-32 bg-cover bg-center bg-fixed overflow-hidden"
-            style={{ backgroundImage: "url('/img/base.jpg')" }}
+            className="relative w-full py-20 sm:py-32 bg-cover bg-center bg-scroll overflow-hidden"
+            style={{ backgroundImage: `url('/img/bg.jpg')` }}
         >
             {/* Overlay gradient untuk readability */}
             <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-900/70 to-slate-900/80 backdrop-blur-[0px]" />

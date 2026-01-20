@@ -140,15 +140,21 @@ export function Navbar() {
                 : "rounded-none bg-transparent px-4 sm:px-6 lg:px-8"
             )}
             >
-            <button onClick={scrollToTop} className="flex items-center gap-2 cursor-pointer">
+            <button onClick={scrollToTop} className="flex items-center gap-1.5 sm:gap-2 cursor-pointer group">
                 <Image 
-                src="/icon/kartika-jaya.png" 
-                alt="Logo KJK" 
-                width={48} 
-                height={48} 
+                    src="/icon/kartika-jaya.png" 
+                    alt="Logo KJK" 
+                    width={48} 
+                    height={48}
+                    className="transition-transform duration-300 group-hover:scale-105"
                 />
-                <span className={cn("font-semibold text-md transition-colors duration-300", scrolled ? "text-foreground" : "text-white")}>
-                KARTIKA JAYA KONTRUKSINDO
+                <span className={cn(
+                    "font-semibold transition-all duration-300",
+                    "text-xs sm:text-sm md:text-base",
+                    scrolled ? "text-foreground" : "text-white"
+                )}>
+                    <span className="sm:hidden">KARTIKA JAYA KONTRUKSINDO</span>
+                    <span className="hidden sm:inline">KARTIKA JAYA KONTRUKSINDO</span>
                 </span>
             </button>
 
@@ -234,75 +240,110 @@ export function Navbar() {
 
             {/* Mobile Navigation Toggle */}
             <div className="md:hidden">
-                <Button variant="ghost" size="default" onClick={() => setIsOpen(!isOpen)}>
-                {isOpen ? <X className="h-6 w-6" /> : <Menu className={cn("h-6 w-6 transition-colors duration-300", scrolled ? "text-foreground" : "text-white")} />}
-                </Button>
+                <button 
+                    onClick={() => setIsOpen(!isOpen)}
+                    className={cn(
+                        "p-2 rounded-full transition-all duration-300 ease-out",
+                        isOpen 
+                            ? "bg-primary/10 rotate-90" 
+                            : "hover:bg-white/10",
+                        scrolled && !isOpen && "hover:bg-accent/50"
+                    )}
+                >
+                    <div className="relative w-6 h-6">
+                        <Menu className={cn(
+                            "h-6 w-6 absolute inset-0 transition-all duration-300",
+                            isOpen ? "opacity-0 rotate-90 scale-50" : "opacity-100 rotate-0 scale-100",
+                            scrolled ? "text-foreground" : "text-white"
+                        )} />
+                        <X className={cn(
+                            "h-6 w-6 absolute inset-0 transition-all duration-300",
+                            isOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-50",
+                            "text-foreground"
+                        )} />
+                    </div>
+                </button>
             </div>
             </div>
         </div>
         
-        {/* Mobile Menu */}
-        {isOpen && (
-            <div className="md:hidden bg-background border-t border-border mt-0.5">
-            <nav className="flex flex-col items-center gap-2 p-4">
+        {/* Mobile Menu - Floating Card */}
+        <div className={cn(
+            "md:hidden absolute top-full left-0 right-0 z-40 px-3 pt-2 transition-all duration-300 ease-out",
+            isOpen 
+                ? "opacity-100 pointer-events-auto translate-y-0" 
+                : "opacity-0 pointer-events-none -translate-y-2"
+        )}>
+            {/* Menu Content */}
+            <nav className={cn(
+                "bg-background/95 backdrop-blur-xl border border-border/50 shadow-xl",
+                "rounded-2xl overflow-hidden",
+                "max-h-[70vh] overflow-y-auto",
+                "px-4 py-4 flex flex-col gap-1"
+            )}>
+                {/* Beranda */}
                 <button 
                     onClick={() => {
                         scrollToTop();
                         setIsOpen(false);
                     }} 
-                    className="font-bold text-lg py-2 cursor-pointer hover:text-primary transition-colors"
+                    className="w-full text-left px-4 py-2.5 rounded-xl font-semibold text-base cursor-pointer transition-colors duration-200 hover:bg-primary/10 hover:text-primary"
                 >
                     Beranda
                 </button>
-                <p className="font-semibold text-muted-foreground text-sm pt-2">Tentang Kami</p>
+
+                {/* Divider */}
+                <div className="h-px bg-border/50 my-2" />
+
+                {/* Tentang Kami Section */}
+                <p className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Tentang Kami
+                </p>
                 {aboutUsComponents.map((link) => (
-                <button 
-                    key={link.sectionId} 
-                    onClick={() => {
-                        scrollToSection(link.sectionId);
-                        setIsOpen(false);
-                    }}
-                    className="text-base text-foreground hover:text-primary w-full text-center py-2 cursor-pointer transition-colors"
-                >
-                    {link.title}
-                </button>
+                    <button 
+                        key={link.sectionId} 
+                        onClick={() => {
+                            scrollToSection(link.sectionId);
+                            setIsOpen(false);
+                        }}
+                        className="w-full text-left px-4 py-2 rounded-xl text-sm cursor-pointer transition-colors duration-200 hover:bg-primary/10 hover:text-primary"
+                    >
+                        {link.title}
+                    </button>
                 ))}
-                <p className="font-semibold text-muted-foreground text-sm pt-2">Proyek</p>
+
+                {/* Divider */}
+                <div className="h-px bg-border/50 my-2" />
+
+                {/* Proyek Section */}
+                <p className="px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Proyek
+                </p>
                 {projectsComponents.map((link) => (
-                <button 
-                    key={link.sectionId} 
-                    onClick={() => {
-                        scrollToSection(link.sectionId);
-                        setIsOpen(false);
-                    }}
-                    className="text-base text-foreground hover:text-primary w-full text-center py-2 cursor-pointer transition-colors"
-                >
-                    {link.title}
-                </button>
+                    <button 
+                        key={link.sectionId} 
+                        onClick={() => {
+                            scrollToSection(link.sectionId);
+                            setIsOpen(false);
+                        }}
+                        className="w-full text-left px-4 py-2 rounded-xl text-sm cursor-pointer transition-colors duration-200 hover:bg-primary/10 hover:text-primary"
+                    >
+                        {link.title}
+                    </button>
                 ))}
-                <p className="font-semibold text-muted-foreground text-sm pt-2">Lainnya</p>
-                {mainNavLinks.slice(1).map((link) => (
-                <button 
-                    key={link.sectionId} 
-                    onClick={() => {
-                        scrollToSection(link.sectionId);
-                        setIsOpen(false);
-                    }}
-                    className="text-base text-foreground hover:text-primary w-full text-center py-2 cursor-pointer transition-colors"
-                >
-                    {link.label}
-                </button>
-                ))}
+
+                {/* CTA Button */}
                 <Button 
-                    className="w-full mt-4"
+                    className="w-full mt-3 py-5 text-sm font-semibold rounded-xl"
                     onClick={() => {
                         scrollToSection("footer");
                         setIsOpen(false);
                     }}
-                >Hubungi Kami</Button>
+                >
+                    Hubungi Kami
+                </Button>
             </nav>
-            </div>
-        )}
+        </div>
         </header>
     );
 }
