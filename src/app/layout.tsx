@@ -47,6 +47,15 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  // Favicon configuration
+  icons: {
+    icon: [
+      { url: '/icon/kartika-jaya.png', type: 'image/png' },
+      { url: '/favicon.ico', sizes: '32x32' },
+    ],
+    shortcut: '/icon/kartika-jaya.png',
+    apple: '/icon/kartika-jaya.png',
+  },
   metadataBase: new URL('https://kartikajayakontruksindo.vercel.app'), // Ganti dengan domain Vercel Anda
   alternates: { canonical: 'https://kartikajayakontruksindo.vercel.app/' },
   openGraph: {
