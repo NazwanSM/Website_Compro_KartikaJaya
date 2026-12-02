@@ -28,9 +28,7 @@ export default function Home() {
         <section id="kebijakan" className="w-full">
           <Policies />
         </section>
-        <section id="struktur-organisasi" className="w-full">
-          <OrganizationalStructure />
-        </section>
+        <OrganizationalStructure />
         <section id="wilayah-kerja" className="w-full">
           <InteractiveMap />
         </section>
