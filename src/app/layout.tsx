@@ -1,7 +1,7 @@
 // src/app/layout.tsx
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Barlow_Semi_Condensed, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/common/SmoothScroll"; // Import komponen baru
 
@@ -12,6 +12,12 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const sectionHeadingFont = Barlow_Semi_Condensed({
+  variable: "--font-section-heading",
+  weight: "700",
   subsets: ["latin"],
 });
 
@@ -139,7 +145,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-base-white` }
+        className={`${geistSans.variable} ${geistMono.variable} ${sectionHeadingFont.variable} antialiased bg-base-white`}
       >
         <SmoothScroll>{children}</SmoothScroll>
       </body>

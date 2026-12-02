@@ -149,7 +149,7 @@ export function Navbar() {
                     className="transition-transform duration-300 group-hover:scale-105"
                 />
                 <span className={cn(
-                    "font-semibold transition-all duration-300",
+                    "font-display font-bold transition-all duration-300",
                     "text-xs sm:text-sm md:text-base",
                     scrolled ? "text-foreground" : "text-white"
                 )}>

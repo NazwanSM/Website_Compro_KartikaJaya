@@ -92,11 +92,11 @@ export function OrganizationalStructure() {
         >
           <h2
             id="struktur-organisasi-title"
-            className="text-xl font-semibold uppercase tracking-wider sm:text-4xl"
+            className="section-heading"
           >
             Struktur Organisasi
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-sm text-muted-foreground sm:text-base">
+          <p className="section-caption mx-auto mt-4 max-w-2xl text-muted-foreground">
             Kerangka kerja yang solid untuk memastikan setiap proyek berjalan dengan efisien dan terkoordinasi.
           </p>
         </motion.div>

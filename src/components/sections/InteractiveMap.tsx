@@ -40,10 +40,10 @@ export function InteractiveMap() {
         >
             {/* Header Seksi */}
             <motion.div variants={itemVariants} className="text-center">
-            <h2 className="text-xl font-semibold uppercase tracking-wider sm:text-4xl">
+            <h2 className="section-heading">
                 Jelajahi Proyek Kami
             </h2>
-            <p className="mt-4 max-w-3xl mx-auto text-sm sm:text-base text-base-black/70">
+            <p className="section-caption mx-auto mt-4 max-w-3xl text-base-black/70">
                 Klik pada titik lokasi untuk melihat detail proyek yang telah kami kerjakan di seluruh nusantara.
             </p>
             </motion.div>

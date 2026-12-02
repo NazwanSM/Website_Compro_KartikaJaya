@@ -60,10 +60,10 @@ export function Gallery() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 className="text-xl sm:text-4xl font-semibold mb-4 tracking-wider">
+          <h2 className="section-heading mb-4">
             GALERI KAMI
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-sm sm:text-base">
+          <p className="section-caption mx-auto max-w-2xl text-muted-foreground">
             Dokumentasi perjalanan PT Kartika Jaya Kontruksindo dalam membangun Indonesia
           </p>
         </motion.div>

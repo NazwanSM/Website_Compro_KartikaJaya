@@ -41,12 +41,12 @@ export function DirectorSpeech() {
         >
             {/* Kolom Teks (Kiri) */}
             <div className="flex flex-col justify-center order-2 md:order-1">
-            <motion.h3 
+            <motion.h2
                 variants={itemVariants} 
-                className="text-2xl font-semibold uppercase tracking-wider text-base-white"
+                className="section-heading text-base-white"
             >
                 Sambutan Direktur Utama
-            </motion.h3>
+            </motion.h2>
             <motion.div variants={itemVariants} className="mt-6">
                 <p className="text-sm text-base-white/80 text-justify">
                 Puji syukur kami panjatkan ke hadirat Tuhan Yang Maha Esa atas segala limpahan rahmat dan karunia-Nya, sehingga PT Kartika Jaya Kontruksindo terus berkembang dan berkontribusi dalam pembangunan infrastruktur nasional sejak didirikan pada tahun 2016.

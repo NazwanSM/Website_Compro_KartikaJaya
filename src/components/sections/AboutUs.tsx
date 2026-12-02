@@ -56,7 +56,7 @@ export function AboutUs() {
             <div className="flex flex-col justify-center">
             <motion.h2
                 variants={itemVariants}
-                className="text-2xl font-semibold uppercase tracking-wider text-base-black"
+                className="section-heading text-base-black"
             >
                 SEJARAH PERUSAHAAN
             </motion.h2>

@@ -76,10 +76,10 @@ export function Certificates() {
                 <Award className="h-5 w-5" />
                 <span className="text-sm font-semibold">KREDIBILITAS PERUSAHAAN</span>
                 </div>
-                <h2 className="text-3xl font-bold uppercase tracking-wider sm:text-5xl mb-4">
+                <h2 className="section-heading mb-4">
                 Sertifikat & Penghargaan
                 </h2>
-                <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground">
+                <p className="section-caption mx-auto mt-4 max-w-3xl text-muted-foreground">
                 Komitmen kami terhadap kualitas, keselamatan, dan profesionalitas terbukti melalui berbagai sertifikasi dan penghargaan yang telah diraih.
                 </p>
             </motion.div>
