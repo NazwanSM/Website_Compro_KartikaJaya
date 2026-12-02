@@ -1,0 +1,72 @@
+.frame {
+  position: relative;
+}
+
+.connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.chart {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform: scale(var(--chart-scale, 0));
+  transform-origin: top left;
+  font-optical-sizing: none;
+}
+
+.card {
+  position: absolute;
+  width: 240px;
+  height: 80px;
+  border-radius: 6px;
+  background-color: #f9f9f9;
+  color: #101010;
+  text-align: center;
+}
+
+.tall {
+  width: 260px;
+  height: 121.17px;
+}
+
+.label {
+  position: absolute;
+  inset-inline-start: 0;
+  width: 100%;
+  font-size: 24.4444px;
+  line-height: 21.78px;
+  white-space: pre;
+  /* Align the Inter text baseline with the original diagram coordinates. */
+  transform: translateY(calc(-10.89px - 0.36377em));
+}
+
+.title {
+  font-weight: 700;
+}
+
+.name {
+  font-weight: 400;
+}
+
+.card[data-role="direktur-utama"] .title,
+.card[data-role="komisaris"] .name {
+  color: #000;
+}
+
+.divider {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  border-radius: 1px;
+  background-color: #000;
+  transform: translateY(-50%);
+}
+
+.card[data-role="direktur-utama"] .divider {
+  inset-inline-start: 0.98px;
+  background-color: #101010;
+}
